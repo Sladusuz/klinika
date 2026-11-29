@@ -9,6 +9,15 @@ const ALT = {
   en: { logo: 'Orlent Medical logo', room: 'Orlent Medical clinic — ENT doctor room, Tashkent', lb: 'Inside the Orlent Medical clinic' }
 };
 
+const IMG_ALT = {
+  'hero-nurshod.jpg': { uz: 'Dr. Nurshod Oripov — endoskopik LOR xirurg, Orlent Medical', ru: 'Д-р Нуршод Орипов — эндоскопический ЛОР-хирург, Orlent Medical', kk: 'Дәрігер Нуршод Орипов — эндоскопиялық ЛОР хирург, Orlent Medical', en: 'Dr. Nurshod Oripov — endoscopic ENT surgeon, Orlent Medical' },
+  'about-nurshod.jpg': { uz: 'Orlent Medical shifokori — endoskopik LOR xirurg', ru: 'Врач Orlent Medical — эндоскопический ЛОР-хирург', kk: 'Orlent Medical дәрігері — эндоскопиялық ЛОР хирург', en: 'Orlent Medical doctor — endoscopic ENT surgeon' },
+  'uzi-room.jpg': { uz: 'UZI xonasi — Orlent Medical', ru: 'Кабинет УЗИ — Orlent Medical', kk: 'УЗИ кабинеті — Orlent Medical', en: 'Ultrasound room — Orlent Medical' },
+  'g-or.jpg': { uz: 'Operatsiya xonasida endoskopik LOR xirurg', ru: 'Эндоскопический ЛОР-хирург в операционной', kk: 'Операция бөлмесіндегі эндоскопиялық ЛОР хирург', en: 'Endoscopic ENT surgeon in the operating room' },
+  'g-profile.jpg': { uz: 'LOR xirurg operatsiya lampasi ostida', ru: 'ЛОР-хирург под операционной лампой', kk: 'Операция шамының астындағы ЛОР хирург', en: 'ENT surgeon under the operating lamp' },
+  'g-uzi.jpg': { uz: 'UZI shifokori Dilobar Sharopova ultratovush apparati yonida', ru: 'Врач УЗИ Дилобар Шаропова у аппарата УЗИ', kk: 'УЗИ дәрігері Дилобар Шаропова УЗИ аппаратының жанында', en: 'Ultrasound doctor Dilobar Sharopova at the ultrasound machine' },
+  'g-wide.jpg': { uz: 'Dr. Nurshod Oripov klinikada', ru: 'Д-р Нуршод Орипов в клинике', kk: 'Дәрігер Нуршод Орипов клиникада', en: 'Dr. Nurshod Oripov at the clinic' }
+};
 export function ssr(html, L, ctx) {
   const { I, PD, PI, CL, PATH } = ctx, t = I[L];
   let h = html;
@@ -47,7 +56,7 @@ export function ssr(html, L, ctx) {
   // 5) rasmlar uchun alt
   const A = ALT[L];
   h = h.replace('<img src="/assets/logo-transparent.png" alt="" width="110"', `<img src="/assets/logo-transparent.png" alt="${ESC(A.logo)}" width="110"`);
-  h = h.replace('clinic-room.jpg" alt=""', `clinic-room.jpg" alt="${ESC(A.room)}"`);
+  for (const [f, alts] of Object.entries(IMG_ALT)) h = h.replace(new RegExp(`(<img[^>]*src="/assets/img/${f.replace('.', '\\.')}"[^>]*?alt=")[^"]*(")`), `$1${ESC(alts[L])}$2`);
   h = h.replace('<img alt="">', `<img alt="${ESC(A.lb)}">`);
 
   // 6) til almashtirgichdagi havolalar va footer ichki havolalari

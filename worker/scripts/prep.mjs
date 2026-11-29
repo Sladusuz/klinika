@@ -29,7 +29,7 @@ function jsonld(L) {
   const GM = CL.maps.google;
   const clinic = {
     '@context': 'https://schema.org', '@type': 'MedicalClinic', '@id': SITE + '/#clinic', name: 'Orlent Medical', alternateName: ['Orlent Medical LOR va UZI markazi', 'ORL-ENT MEDICAL', 'Орлент Медикал'], url: SITE + PATH[L],
-    description: t.desc, image: [OGIMG, SITE + '/assets/img/dr-nurshod.jpg'], logo: SITE + '/assets/logo.png', telephone: '+998946476479',
+    description: t.desc, image: [OGIMG, SITE + '/assets/img/dr-nurshod-2.jpg'], logo: SITE + '/assets/logo.png', telephone: '+998946476479',
     medicalSpecialty: ['Otolaryngologic', 'Radiography'], availableLanguage: ['uz', 'ru', 'kk', 'en'], isAcceptingNewPatients: true,
     address: { '@type': 'PostalAddress', streetAddress: "Sayram ko'chasi, 43", addressLocality: 'Toshkent', addressRegion: "Mirzo Ulug'bek tumani", postalCode: CL.postalCode, addressCountry: 'UZ' },
     geo: { '@type': 'GeoCoordinates', latitude: CL.geo.lat, longitude: CL.geo.lng },
@@ -68,7 +68,7 @@ function noscript(L) { // JS o'chirilgan qidiruv robotlari va foydalanuvchilar u
   return `<noscript><main style="max-width:760px;margin:0 auto;padding:24px;font-family:sans-serif;color:#fff;background:#050f22"><h1>Orlent Medical — ${esc(t.h1a)} ${esc(t.h1b)}</h1><p>${esc(t.hp)}</p><h2>${esc(t.sv_h)}</h2><ul>${t.sv.map(x => `<li><b>${esc(x[1])}</b> — ${esc(x[2])}</li>`).join('')}</ul><h2>${esc(t.dr_h)}</h2><ul>${t.dr.map(d => `<li><b>${esc(d[0])}</b> — ${esc(d[1])}. ${esc(d[2])}</li>`).join('')}</ul><h2>${esc(t.ct_h)}</h2><p>${esc(t.l_ad)}: Toshkent, Mirzo Ulug'bek, Sayram 43. ${esc(t.l_ph)}: <a href="tel:+998946476479">+998 94 647 64 79</a></p></main></noscript>`;
 }
 
-const V = '20261130b';
+const V = '20261201a';
 const ctx = { I, PD, PI, CL, PATH, SITE, OGIMG, V, NAV };
 for (const L of Object.keys(PATH)) {
   const h = ssr(tpl, L, ctx).replace('<!--SEO_HEAD-->', head(L)).replace('<html lang="uz">', `<html lang="${L}">`);

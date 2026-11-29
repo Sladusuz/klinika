@@ -100,7 +100,7 @@ window.I18N={
     "Oripov Nurshod Tohirovich",
     "Endoskopik LOR xirurg · terapevt",
     "Samarqand davlat tibbiyot universiteti (bakalavr) · Yevropa tibbiyot universiteti ordinaturasi",
-    "/assets/img/dr-nurshod.jpg",
+    "/assets/img/dr-nurshod-2.jpg",
     [
      [
       "8 yil",
@@ -485,7 +485,7 @@ window.I18N={
     "Орипов Нуршод Тохирович",
     "Эндоскопический ЛОР-хирург · терапевт",
     "Самаркандский государственный медицинский университет (бакалавр) · ординатура Европейского медицинского университета",
-    "/assets/img/dr-nurshod.jpg",
+    "/assets/img/dr-nurshod-2.jpg",
     [
      [
       "8 лет",
@@ -870,7 +870,7 @@ window.I18N={
     "Oripov Nurshod Tohirovich",
     "Endoscopic ENT surgeon · therapist",
     "Samarkand State Medical University (bachelor's) · residency at the European Medical University",
-    "/assets/img/dr-nurshod.jpg",
+    "/assets/img/dr-nurshod-2.jpg",
     [
      [
       "8 yrs",
@@ -1255,7 +1255,7 @@ window.I18N={
     "Орипов Нуршод Тохирович",
     "Эндоскопиялық ЛОР хирург · терапевт",
     "Самарқанд мемлекеттік медицина университеті (бакалавр) · Еуропалық медицина университетінің ординатурасы",
-    "/assets/img/dr-nurshod.jpg",
+    "/assets/img/dr-nurshod-2.jpg",
     [
      [
       "8 жыл",
