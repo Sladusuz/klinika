@@ -9,7 +9,7 @@ else{try{lang=localStorage.getItem("lang")||(navigator.language||"").slice(0,2)}
 if(!T[lang])lang="uz";
 var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
 var G=!!(window.gsap&&window.ScrollTrigger)&&!reduce;
-var lite=!fine||innerWidth<900||(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4;if(lite)document.documentElement.classList.add("lite");
+var lite=!fine||innerWidth<900||(navigator.hardwareConcurrency||8)<=2||(navigator.deviceMemory||8)<=2;if(lite)document.documentElement.classList.add("lite");
 var ic=function(n,c){return'<svg class="i'+(c?" "+c:"")+'" aria-hidden="true"><use href="#i-'+n+'"/></svg>'};
 var SV=["ear","nose","throat","baby","steth","wave","file","zap"],WY=["target","shield","heart","zap"],CE=["file","award","shield"],HM=["zap","target","heart"],FDI=["ear","nose","throat"],PRI=["phone","cal","steth"];
 var ANCH=["#services","#doctors","#prices","#reviews","#faq","#contact"];
