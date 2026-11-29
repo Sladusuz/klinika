@@ -377,3 +377,25 @@ form.sent .ok{display:grid;gap:14px;justify-items:center;margin:0;background:non
 .dstat span{font-size:12px;line-height:1.25;opacity:.85;color:#cfe}
 @media(max-width:380px){.dstat{grid-template-columns:repeat(2,1fr)}}
 .doc .bd{align-items:stretch}.doc .bd small{align-self:center}.doc .bd h3,.doc .bd p{text-align:center}
+
+/* ===== lite rejim: telefon va kam resursli qurilmalarda yengil ko'rinish (qotmaslik uchun) ===== */
+.lite body::after{display:none}
+.lite .aurora{display:none}
+.lite #fx{display:none}
+.lite *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.lite .hdr.sc{background:rgba(5,15,34,.96)}
+.lite .mbar{background:rgba(5,15,34,.97)}
+.lite .glass{background:rgba(14,40,84,.9);animation:none}
+.lite .badge-rot{background:rgba(10,34,80,.95)}
+.lite .btn-g,.lite .pill,.lite .px,.lite .lg-t{background-color:rgba(18,38,76,.85)}
+.lite .lg-m{background:rgba(9,22,48,.99)}
+.lite .hname{background:rgba(7,24,52,.96)}
+.lite .px-row{animation-duration:.25s}
+.lite .blob{animation:none;will-change:auto}
+.lite .badge-rot svg:first-child,.lite .pl-logo,.lite .fab .c::before,.lite .play i::after,.lite .fd-art .r,.lite .scrollhint .i,.lite .fd-art .r2{animation:none}
+.lite .w>span,.lite .bmq-t{will-change:auto}
+.lite .bmq-t{animation:bmql 45s linear infinite}
+@keyframes bmql{to{transform:translateX(-50%)}}
+.lite .rvs{animation-duration:90s}
+.lite .svc,.lite .card,.lite .px-row,.lite .doc{transition-duration:.2s}
+.lite *{scroll-behavior:auto}
