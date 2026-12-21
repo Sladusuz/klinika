@@ -1,5 +1,5 @@
 # main'ga push qilinganda sayt va API avtomatik Cloudflare'ga joylanadi.
-# Yoqish: repo → Settings → Secrets and variables → Actions → CLOUDFLARE_API_TOKEN va CLOUDFLARE_ACCOUNT_ID qo'shing.
+# Yoqish: repo → Settings → Secrets and variables → Actions → CLOUDFLARE_API_TOKEN qo'shing (akkaunt ID wrangler.toml'da).
 name: Deploy to Cloudflare
 on:
   push:

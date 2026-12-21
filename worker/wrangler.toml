@@ -1,5 +1,6 @@
 # Orlent Medical API (Cloudflare Workers). Deploy: Cloudflare Dashboard → Workers → GitHub repo ulash (Root directory: worker)
 name = "orlent-medical-api"
+account_id = "1837eeaad7ccdff38059ead28213c04f"
 main = "src/index.mjs"
 compatibility_date = "2025-09-01"
 compatibility_flags = ["nodejs_compat"]
@@ -7,9 +8,10 @@ workers_dev = true
 preview_urls = false
 
 # Domen: Worker saytni va API ni shu domenda beradi
-routes = [
-  { pattern = "orlentmedical.uz/*", zone_name = "orlentmedical.uz" }
-]
+# orlentmedical.uz zonasi shu akkauntga qo'shilgach yoqiladi:
+# routes = [
+#   { pattern = "orlentmedical.uz/*", zone_name = "orlentmedical.uz" }
+# ]
 
 [build]
 command = "node scripts/prep.mjs"
@@ -25,17 +27,17 @@ run_worker_first = ["/api/*", "/google6376e58e4d0e9ebb.html", "/assets/video/*"]
 # Saytning ochiq manzili (GitHub Pages yoki o'z domeningiz). Bot rasmlari va panel havolasi shu yerdan olinadi.
 SITE_URL = "https://orlentmedical.uz"
 # O'zini-o'zi chaqirish (xabar yuborish bo'laklari) uchun Worker'ning workers.dev manzili
-API_URL = "https://orlent-medical-api.chempme.workers.dev"
+API_URL = "https://orlent-medical-api.impro-6c9a2d.workers.dev"
 # Admin panel (Telegram Mini App) manzili. Ba'zi mobil operatorlarda asosiy domen DNS orqali kech ochilgani uchun workers.dev manzili ishlatiladi.
-PANEL_URL = "https://orlent-medical-api.chempme.workers.dev/admin/"
+PANEL_URL = "https://orlent-medical-api.impro-6c9a2d.workers.dev/admin/"
 # Formaga/panelga so'rov yuborishi mumkin bo'lgan saytlar (vergul bilan)
-ALLOWED_ORIGINS = "https://orlentmedical.uz,https://www.orlentmedical.uz,https://orlent-medical-api.chempme.workers.dev"
+ALLOWED_ORIGINS = "https://orlentmedical.uz,https://www.orlentmedical.uz,https://orlent-medical-api.impro-6c9a2d.workers.dev"
 
 # Baza (D1). `wrangler d1 create orlent-bot` yoki Dashboard'da yaratib, database_id ni yozing
 [[d1_databases]]
 binding = "DB"
 database_name = "orlent-bot"
-database_id = "97ee429b-2b66-4323-bc66-e16e624fa864"
+database_id = "76b3d3dd-27e4-4ac2-ab70-8f5d79a809dd"
 
 [triggers]
 crons = ["0 15 * * *", "* * * * *"]
