@@ -203,21 +203,19 @@ function renderPrices(){
  $("#pxq").oninput=function(){PL.q=this.value;plDraw(false)};
  plDraw(false);plInd();
 }
-var KMI={kface:"smile",kplasma:"drop",kmeso:"syringe",kcont:"spark",kextra:"heart"};
 function renderCosmo(){
  var root=$("#km");if(!root||!window.PRICE_DATA)return;var t=T[lang],P=plText(),ki=-1;
  window.PRICE_DATA.forEach(function(tb,i){if(tb.id==="kos")ki=i});if(ki<0)return;
- var tb=window.PRICE_DATA[ki],team=window.COSMO_TEAM||[];
- $("#kmst").innerHTML=(t.km_stats||[]).map(function(x){return'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join("");
- $("#kmteam").innerHTML=team.map(function(m,i){var d=m.t[lang]||m.t.uz;return'<article class="km-doc reveal"><div class="km-ph"><img src="'+m.img+'" alt="'+d.name+' — '+d.role+'" loading="lazy" width="800" height="1070"><span class="km-exp"><b>'+m.yrs+'</b>'+t.km_yrs+'</span></div>'
-  +'<div class="km-bd"><small>'+d.role+'</small><h3>'+d.name+'</h3><ul>'+d.f.map(function(f){return'<li>'+ic("check")+f+'</li>'}).join("")+'</ul>'
-  +'<div class="km-mini"><div><b>'+m.yrs+'</b><span>'+t.km_yrs+'</span></div><div><b>'+m.cl+'</b><span>'+t.km_cl+'</span></div></div>'
-  +'<a class="btn km-btn" href="tel:'+m.ph+'" data-keep aria-label="'+t.km_call+' '+m.v+'">'+ic("phone")+'<span><em class="km-cl">'+t.km_call+' · </em>'+m.v+'</span></a></div></article>'}).join("");
- var cards=tb.groups.map(function(g,gi){return'<article class="km-c reveal"><div class="km-top"><div class="ico">'+ic(KMI[g.g]||"spark")+'</div><h3>'+P.groups[g.g]+'</h3><span class="km-n">0'+(gi+1)+'</span></div><ul class="km-l">'
-  +g.items.map(function(it){return'<li><span>'+P.n[it[0]]+'</span>'+pxPrice(it,P)+'</li>'}).join("")+'</ul></article>'}).join("");
- var ppl=team.map(function(m){var d=m.t[lang]||m.t.uz;return'<a class="km-p" href="tel:'+m.ph+'" data-keep><img src="'+m.img+'" alt="" width="44" height="44" loading="lazy"><span class="km-pn"><b>'+m.n+'</b><small>'+d.role+'</small><em>'+m.v+'</em></span><span class="km-call">'+ic("phone")+'</span></a>'}).join("");
- root.innerHTML=cards+'<article class="km-c km-team reveal"><div class="ico">'+ic("spark")+'</div><h3>'+t.km_t+'</h3><p>'+t.km_tp+'</p><div class="km-ppl">'+ppl+'</div><a class="btn km-btn2 km-all" href="#prices">'+ic("file")+'<span>'+t.km_all+'</span></a></article>';
- $(".km-all",root).addEventListener("click",function(){PL.tab=ki;renderPrices()});
+ var tb=window.PRICE_DATA[ki],team=window.COSMO_TEAM||[],where={},all={};
+ tb.groups.forEach(function(g){g.items.forEach(function(it){all[it[0]]=it;where[it[0]]=g.g})});
+ $("#kmsig").innerHTML=["k9","k14","k5","k8"].filter(function(id){return all[id]}).map(function(id){return'<a href="#km-g-'+where[id]+'"><span>'+P.n[id]+'</span>'+pxPrice(all[id],P)+'</a>'}).join("");
+ $("#kmteam").innerHTML=team.map(function(m){var d=m.t[lang]||m.t.uz;return'<article class="km-person"><figure><img src="'+m.img+'" alt="'+d.name+', '+d.role+'" loading="lazy" width="800" height="1070"></figure>'
+  +'<p class="km-role">'+d.role+'</p><h4>'+d.name+'</h4><p class="km-facts"><span><b>'+m.yrs+'</b> '+t.km_yrs+'</span><span><b>'+m.cl+'</b> '+t.km_cl+'</span></p><ul>'+d.f.map(function(f){return'<li>'+f+'</li>'}).join("")+'</ul>'
+  +'<div class="km-pa"><a class="km-b km-b-gold" href="tel:'+m.ph+'" data-keep>'+ic("phone")+'<span>'+d.call+'</span></a><a class="km-tel" href="tel:'+m.ph+'" data-keep>'+m.v+'</a></div></article>'}).join("");
+ $("#kmcats").innerHTML=tb.groups.map(function(g){return'<a href="#km-g-'+g.g+'">'+P.groups[g.g]+'</a>'}).join("");
+ root.innerHTML=tb.groups.map(function(g){return'<section class="km-grp" id="km-g-'+g.g+'"><h4>'+P.groups[g.g]+'</h4><ul>'
+  +g.items.map(function(it){return'<li><span class="km-nm">'+P.n[it[0]]+'</span><i class="km-dot"></i>'+pxPrice(it,P)+'</li>'}).join("")+'</ul></section>'}).join("");
+ $("#kmclose").innerHTML=team.map(function(m){return'<a href="tel:'+m.ph+'" data-keep><img src="'+m.img+'" alt="" width="52" height="52" loading="lazy"><span><b>'+m.n+'</b><em>'+m.v+'</em></span>'+ic("phone")+'</a>'}).join("");
 }
 function plInd(){var root=$("#px"),on=$(".px-tab.on",root),ind=$(".px-ind",root);if(!on||!ind)return;var tl=on.parentNode;if(tl.scrollWidth>tl.clientWidth)tl.scrollTo({left:on.offsetLeft-(tl.clientWidth-on.offsetWidth)/2,behavior:"smooth"});ind.style.width=on.offsetWidth+"px";ind.style.transform="translateX("+on.offsetLeft+"px)"}
 function plDraw(anim){

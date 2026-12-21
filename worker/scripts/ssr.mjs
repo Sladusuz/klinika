@@ -56,10 +56,11 @@ export function ssr(html, L, ctx) {
   const kos = PD.find(tb => tb.id === 'kos');
   if (kos) {
     const team = ctx.TEAM || [];
-    set('kmst', (t.km_stats || []).map(x => `<div><b>${ESC(x[0])}</b><span>${ESC(x[1])}</span></div>`).join(''));
-    set('kmteam', team.map(m => { const d = m.t[L] || m.t.uz; return `<article class="km-doc"><div class="km-ph"><img src="${ESC(m.img)}" alt="${ESC(d.name + ' — ' + d.role)}" loading="lazy" width="800" height="1070"></div><div class="km-bd"><small>${ESC(d.role)}</small><h3>${ESC(d.name)}</h3><ul>${d.f.map(f => `<li>${ESC(f)}</li>`).join('')}</ul><a class="btn km-btn" href="tel:${ESC(m.ph)}">${ESC(t.km_call)} · ${ESC(m.v)}</a></div></article>`; }).join(''));
-    set('km', kos.groups.map(g => `<article class="km-c"><h3>${ESC(P.groups[g.g])}</h3><ul class="km-l">${g.items.map(it => `<li><span>${ESC(P.n[it[0]])}</span> <b>${price(it)}</b></li>`).join('')}</ul></article>`).join(''));
+    set('kmteam', team.map(m => { const d = m.t[L] || m.t.uz; return `<article class="km-person"><figure><img src="${ESC(m.img)}" alt="${ESC(d.name + ', ' + d.role)}" loading="lazy" width="800" height="1070"></figure><p class="km-role">${ESC(d.role)}</p><h4>${ESC(d.name)}</h4><ul>${d.f.map(f => `<li>${ESC(f)}</li>`).join('')}</ul><div class="km-pa"><a class="km-b km-b-gold" href="tel:${ESC(m.ph)}">${ESC(d.call)}</a><a class="km-tel" href="tel:${ESC(m.ph)}">${ESC(m.v)}</a></div></article>`; }).join(''));
+    set('kmcats', kos.groups.map(g => `<a href="#km-g-${g.g}">${ESC(P.groups[g.g])}</a>`).join(''));
+    set('km', kos.groups.map(g => `<section class="km-grp" id="km-g-${g.g}"><h4>${ESC(P.groups[g.g])}</h4><ul>${g.items.map(it => `<li><span class="km-nm">${ESC(P.n[it[0]])}</span> <b class="px-p">${price(it)}</b></li>`).join('')}</ul></section>`).join(''));
   }
+
   h = h.replace(/(<span class="v" id="ad">)(<\/span>)/, `$1${ESC(CL.address[L] || CL.address.uz)}$2`);
 
   // 5) rasmlar uchun alt

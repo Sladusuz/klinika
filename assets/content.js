@@ -86,6 +86,11 @@ window.I18N={
   "km_yrs": "yil tajriba",
   "km_cl": "mijoz",
   "km_call": "Qo'ng'iroq qilish",
+  "km_lead": "Yuz parvarishi, plazmolifting, mezoterapiya, kontur plastika va in'eksion muolajalar. Qabul tajribali kosmetologlarda, narxlar oldindan ma'lum.",
+  "km_sig": "Ko'p so'raladigan muolajalar",
+  "km_menu_h": "Kosmetologiya narxlari",
+  "km_menu_note": "Narxlar so'mda, ayrimlari AQSh dollarida. Aniq summa qabulda tasdiqlanadi.",
+  "km_close": "Qulay vaqtni kosmetolog bilan telefonda kelishib oling.",
   "pr": [
    [
     "LOR shifokori ko'rigi",
@@ -486,6 +491,11 @@ window.I18N={
   "km_yrs": "лет опыта",
   "km_cl": "клиентов",
   "km_call": "Позвонить",
+  "km_lead": "Уход за лицом, плазмолифтинг, мезотерапия, контурная пластика и инъекционные процедуры. Приём ведут опытные косметологи, цены известны заранее.",
+  "km_sig": "Популярные процедуры",
+  "km_menu_h": "Цены на косметологию",
+  "km_menu_note": "Цены в сумах, некоторые — в долларах США. Точная сумма подтверждается на приёме.",
+  "km_close": "Удобное время согласуйте с косметологом по телефону.",
   "pr": [
    [
     "Осмотр ЛОР-врача",
@@ -886,6 +896,11 @@ window.I18N={
   "km_yrs": "years of experience",
   "km_cl": "clients",
   "km_call": "Call",
+  "km_lead": "Facial care, plasmolifting, mesotherapy, contouring and injectables. Appointments are with experienced cosmetologists, and prices are known upfront.",
+  "km_sig": "Popular treatments",
+  "km_menu_h": "Cosmetology prices",
+  "km_menu_note": "Prices are in UZS, some in US dollars. The exact amount is confirmed at your appointment.",
+  "km_close": "Agree on a convenient time with the cosmetologist by phone.",
   "pr": [
    [
     "ENT doctor consultation",
@@ -1286,6 +1301,11 @@ window.I18N={
   "km_yrs": "жыл тәжірибе",
   "km_cl": "клиент",
   "km_call": "Қоңырау шалу",
+  "km_lead": "Бет күтімі, плазмолифтинг, мезотерапия, контурлық пластика және инъекциялық емшаралар. Қабылдауды тәжірибелі косметологтар жүргізеді, бағалар алдын ала белгілі.",
+  "km_sig": "Жиі сұралатын емшаралар",
+  "km_menu_h": "Косметология бағалары",
+  "km_menu_note": "Бағалар сұммен, кейбірі АҚШ долларымен. Нақты соманы қабылдауда растайды.",
+  "km_close": "Ыңғайлы уақытты косметологпен телефон арқылы келісіңіз.",
   "pr": [
    [
     "ЛОР дәрігерінің тексеруі",

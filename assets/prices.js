@@ -113,7 +113,8 @@ window.COSMO_TEAM = [
      "Inyeksion kosmetologiya yo'nalishi",
      "10 000 dan ortiq mamnun mijoz",
      "Ko'plab shogirdlar tayyorlagan"
-    ]
+    ],
+    "call": "Malikaga qo'ng'iroq qilish"
    },
    "ru": {
     "name": "Шарипова Малика Миридоятовна",
@@ -123,7 +124,8 @@ window.COSMO_TEAM = [
      "Инъекционная косметология",
      "Более 10 000 довольных клиентов",
      "Подготовила много учеников"
-    ]
+    ],
+    "call": "Позвонить Малике"
    },
    "en": {
     "name": "Malika Sharipova",
@@ -133,7 +135,8 @@ window.COSMO_TEAM = [
      "Injectable cosmetology",
      "10,000+ happy clients",
      "Has trained many students"
-    ]
+    ],
+    "call": "Call Malika"
    },
    "kk": {
     "name": "Шарипова Малика Миридоятовна",
@@ -143,7 +146,8 @@ window.COSMO_TEAM = [
      "Инъекциялық косметология",
      "10 000-нан астам риза клиент",
      "Көптеген шәкірт дайындаған"
-    ]
+    ],
+    "call": "Маликаға қоңырау шалу"
    }
   }
  },
@@ -162,7 +166,8 @@ window.COSMO_TEAM = [
      "Kosmetologiyada 6 yil",
      "Go'zallik sohasida 9 yildan beri",
      "1000 dan ortiq mamnun mijoz"
-    ]
+    ],
+    "call": "Durdonaga qo'ng'iroq qilish"
    },
    "ru": {
     "name": "Хусанова Дурдона Ихматовна",
@@ -171,7 +176,8 @@ window.COSMO_TEAM = [
      "6 лет в косметологии",
      "9 лет в бьюти-сфере",
      "Более 1000 довольных клиентов"
-    ]
+    ],
+    "call": "Позвонить Дурдоне"
    },
    "en": {
     "name": "Durdona Khusanova",
@@ -180,7 +186,8 @@ window.COSMO_TEAM = [
      "6 years in cosmetology",
      "9 years in the beauty industry",
      "1,000+ happy clients"
-    ]
+    ],
+    "call": "Call Durdona"
    },
    "kk": {
     "name": "Хусанова Дурдона Ихматовна",
@@ -189,7 +196,8 @@ window.COSMO_TEAM = [
      "Косметологияда 6 жыл",
      "Сұлулық саласында 9 жыл",
      "1000-нан астам риза клиент"
-    ]
+    ],
+    "call": "Дурдонаға қоңырау шалу"
    }
   }
  }
