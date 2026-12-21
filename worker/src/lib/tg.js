@@ -34,6 +34,68 @@ const SERVICES = { // sayt formasi (assets/content.js: svopt) bilan bir xil tart
   ru: ['ЛОР-осмотр', 'Ухо', 'Нос и аллергия', 'Горло', 'Детский ЛОР / аденоиды', 'Эндоскопический ЛОР', 'УЗИ', 'Лабораторные анализы', 'Процедуры / инъекции'],
   en: ['ENT exam', 'Ear', 'Nose & allergy', 'Throat', 'Pediatric ENT / adenoids', 'Endoscopic ENT', 'Ultrasound', 'Lab tests', 'Procedures / injections']
 };
+// Kosmetologiya xizmatlari (assets/prices.js 'kos' bo'limi tartibida, narxi bilan). Sayt formasida 9-indeksdan keyin keladi.
+const KOS = {
+ "uz": [
+  "Yuzni tozalash — 600 000 so'm",
+  "Sariq piling — 600 000 so'm",
+  "Barcha mavsumiy pilinglar — 400 000 so'm",
+  "Karboksiterapiya — 400 000 so'm",
+  "Plazmolifting (yuz, bo'yin, qo'l panjalari) — 400 000 so'm / 1 zona",
+  "Soch o'sishini rag'batlantirish (plazmolifting) — 400 000 so'm / 1 zona",
+  "Mezoterapiya — 600 000 so'mdan",
+  "Biorevitalizatsiya — 600 000 so'mdan",
+  "Fillerlar — 100–200 $",
+  "Mono iplar — 5 $ / 1 dona",
+  "Skryu iplar — 8–12 $ / 1 dona",
+  "Kog iplar — 30 $ / 1 dona",
+  "Papillomalarni olib tashlash — 30 000–100 000 so'm / 1 dona",
+  "Botoks — 3 $ / 1 birlik",
+  "Giperhidroz (terlashga qarshi in'eksiya) — 150–200 $",
+  "Tatuajni olib tashlash — 300 000 so'm",
+  "Qosh biotexnikasi — 800 000 so'm"
+ ],
+ "ru": [
+  "Чистка лица — 600 000 сум",
+  "Жёлтый пилинг — 600 000 сум",
+  "Все сезонные пилинги — 400 000 сум",
+  "Карбокситерапия — 400 000 сум",
+  "Плазмолифтинг (лицо, шея, кисти рук) — 400 000 сум / 1 зона",
+  "Стимуляция роста волос (плазмолифтинг) — 400 000 сум / 1 зона",
+  "Мезотерапия — от 600 000 сум",
+  "Биоревитализация — от 600 000 сум",
+  "Филлеры — 100–200 $",
+  "Мононити — 5 $ / 1 шт.",
+  "Нити-скрю — 8–12 $ / 1 шт.",
+  "Нити-коги — 30 $ / 1 шт.",
+  "Удаление папиллом — 30 000–100 000 сум / 1 шт.",
+  "Ботокс — 3 $ / 1 ед.",
+  "Гипергидроз (инъекции против потливости) — 150–200 $",
+  "Удаление татуажа — 300 000 сум",
+  "Биотехника бровей — 800 000 сум"
+ ],
+ "en": [
+  "Facial cleansing — 600 000 UZS",
+  "Yellow peel — 600 000 UZS",
+  "Seasonal peels (all types) — 400 000 UZS",
+  "Carboxytherapy — 400 000 UZS",
+  "Plasmolifting (face, neck, hands) — 400 000 UZS / 1 zone",
+  "Hair growth stimulation (plasmolifting) — 400 000 UZS / 1 zone",
+  "Mesotherapy — from 600 000 UZS",
+  "Biorevitalization — from 600 000 UZS",
+  "Dermal fillers — 100–200 $",
+  "Mono threads — 5 $ / 1 pc",
+  "Screw threads — 8–12 $ / 1 pc",
+  "Cog threads — 30 $ / 1 pc",
+  "Papilloma removal — 30 000–100 000 UZS / 1 pc",
+  "Botox — 3 $ / 1 unit",
+  "Hyperhidrosis (anti-sweat injections) — 150–200 $",
+  "Permanent make-up removal — 300 000 UZS",
+  "Brow biotechnique — 800 000 UZS"
+ ]
+};
+const BASE_N = SERVICES.uz.length;
+for (const L of Object.keys(SERVICES)) SERVICES[L] = SERVICES[L].concat(KOS[L] || KOS.uz);
 
 function tashkentTime() {
   return new Intl.DateTimeFormat('ru-RU', { timeZone: 'Asia/Tashkent', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date()).replace(',', ' ·');
@@ -41,7 +103,7 @@ function tashkentTime() {
 const hm = () => new Intl.DateTimeFormat('ru-RU', { timeZone: 'Asia/Tashkent', hour: '2-digit', minute: '2-digit' }).format(new Date());
 const dayKey = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tashkent' }).format(new Date());
 const newTicket = () => 'OM-' + Date.now().toString(36).slice(-5).toUpperCase();
-const EMO = ['🩺', '👂', '👃', '🗣', '👶', '🔬', '📡', '🧪', '💉'];
+const EMO = ['🩺', '👂', '👃', '🗣', '👶', '🔬', '📡', '🧪', '💉'].concat(KOS.uz.map(() => '💆'));
 const FLAG = { uz: '🇺🇿', ru: '🇷🇺', kk: '🇰🇿', en: '🇬🇧' };
 const LINE = '▬▬▬▬▬▬▬▬▬▬▬▬▬▬';
 
@@ -110,4 +172,4 @@ async function sendDoc(chat_id, filename, content, caption, mime) {
   return j.result;
 }
 
-module.exports = { panelUrl, panelBtn, setAdminMenu, STATS, setExtraAdmins, envAdmins, sendDoc, EMO, dayKey, tashkentTime, FLAG, SITE, call, esc, admins, normPhone, clean, SERVICES, leadText, leadKb, notifyAdmins, newTicket, hm };
+module.exports = { BASE_N, panelUrl, panelBtn, setAdminMenu, STATS, setExtraAdmins, envAdmins, sendDoc, EMO, dayKey, tashkentTime, FLAG, SITE, call, esc, admins, normPhone, clean, SERVICES, leadText, leadKb, notifyAdmins, newTicket, hm };

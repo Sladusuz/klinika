@@ -8,7 +8,7 @@ import { sendReport, sendUsersCsv } from './lib/report.mjs';
 import { loadAdmins, addAdmin, removeAdmin, isEnvAdmin } from './lib/admins.mjs';
 import { checkPassword } from './lib/auth.mjs';
 import { recipients, createJob, processJob, kick } from './lib/broadcast.mjs';
-const { call, esc, admins, normPhone, clean, SERVICES, notifyAdmins, SITE, newTicket, leadText, leadKb, hm, panelBtn, setAdminMenu } = tg;
+const { BASE_N, call, esc, admins, normPhone, clean, SERVICES, notifyAdmins, SITE, newTicket, leadText, leadKb, hm, panelBtn, setAdminMenu } = tg;
 const LANGS = ['uz', 'ru', 'en'];
 const TTL = 3 * 60 * 60 * 1000;
 
@@ -17,7 +17,7 @@ const menuKb = L => ({ keyboard: [[{ text: X[L].menu.apply }], [{ text: X[L].men
 const regKb = L => ({ keyboard: [[{ text: X[L].share, request_contact: true }], [{ text: X[L].skip }]], resize_keyboard: true });
 const stepKb = L => ({ keyboard: [[{ text: X[L].share, request_contact: true }], [{ text: X[L].cancel }]], resize_keyboard: true, one_time_keyboard: false });
 const langKb = () => ({ inline_keyboard: [LANGS.map(l => ({ text: X[l].flag, callback_data: 'lang:' + l }))] });
-const EMO = ['🩺', '👂', '👃', '🗣', '👶', '🔬', '📡', '🧪', '💉'];
+const EMO = tg.EMO;
 const bar = n => '▰'.repeat(n) + '▱'.repeat(3 - n);
 const head = (L, n) => `<code>${bar(n)}</code>  ${n}/3 · <b>${X[L].step[n - 1]}</b>`;
 const EFFECT = '5046509860389126442'; // 🎉 konfetti
@@ -34,9 +34,17 @@ const sayFx = async (chat_id, text, extra) => { // effekt (konfetti) bilan; qo'l
   const base = Object.assign({ chat_id, text, parse_mode: 'HTML', disable_web_page_preview: true }, extra || {});
   try { return await call('sendMessage', Object.assign({ message_effect_id: EFFECT }, base)); } catch (e) { return call('sendMessage', base); }
 };
+const KOS_T = { uz: ['💆 Kosmetologiya', '⬅️ Orqaga'], ru: ['💆 Косметология', '⬅️ Назад'], en: ['💆 Cosmetology', '⬅️ Back'] };
 const svcKb = L => {
-  const b = SERVICES[L].map((s, i) => ({ text: `${EMO[i]} ${s}`, callback_data: `s:${L}:${i}` }));
+  const b = SERVICES[L].slice(0, BASE_N).map((s, i) => ({ text: `${EMO[i]} ${s}`, callback_data: `s:${L}:${i}` }));
   const rows = []; for (let i = 0; i < b.length; i += 2) rows.push(b.slice(i, i + 2));
+  rows.push([{ text: KOS_T[L][0], callback_data: `kos:${L}` }]);
+  return { inline_keyboard: rows };
+};
+// Kosmetologiya: har bir xizmat narxi bilan, bittadan qatorda
+const kosKb = L => {
+  const rows = SERVICES[L].slice(BASE_N).map((s, k) => [{ text: s, callback_data: `s:${L}:${BASE_N + k}` }]);
+  rows.push([{ text: KOS_T[L][1], callback_data: `svc:${L}` }]);
   return { inline_keyboard: rows };
 };
 const del = (chat_id, message_id) => call('deleteMessage', { chat_id, message_id }).catch(() => {}); // eski xabarni tozalash (xatosi e'tiborga olinmaydi)
@@ -261,6 +269,11 @@ async function onCallback(q, c) {
   if (data === 'edit') { if (c.meta.svc) { c.meta.step = 'name'; await c.save(); await del(c.chat, q.message.message_id); return askName(c, L0); } return say(c.chat, X[L0].hint, { reply_markup: menuKb(L0) }); }
   if (data === 'cx') { clearStep(c.meta); await c.save(); await del(c.chat, q.message.message_id); return say(c.chat, X[L0].cancelled, { reply_markup: menuKb(L0) }); }
   if (data.startsWith('apply:')) { const L = data.slice(6); if (X[L]) return menuAction(c, L, 'apply'); }
+  if (data.startsWith('kos:') || data.startsWith('svc:')) {
+    const L = data.split(':')[1]; if (!X[L] || !q.message) return;
+    const kb = data.startsWith('kos:') ? kosKb(L) : svcKb(L);
+    try { return await call('editMessageReplyMarkup', { chat_id: c.chat, message_id: q.message.message_id, reply_markup: kb }); } catch (e) { return say(c.chat, `${head(L, 1)}\n\n${X[L].pick}`, { reply_markup: kb }); }
+  }
   if (data.startsWith('s:')) {
     const [, L, i] = data.split(':');
     if (X[L] && SERVICES[L][+i]) return startName(c, L, +i, q);

@@ -56,9 +56,8 @@ export function ssr(html, L, ctx) {
   const kos = PD.find(tb => tb.id === 'kos');
   if (kos) {
     const team = ctx.TEAM || [];
-    set('kmteam', team.map(m => { const d = m.t[L] || m.t.uz; return `<article class="km-person"><figure><img src="${ESC(m.img)}" alt="${ESC(d.name + ', ' + d.role)}" loading="lazy" width="800" height="1070"></figure><p class="km-role">${ESC(d.role)}</p><h4>${ESC(d.name)}</h4><ul>${d.f.map(f => `<li>${ESC(f)}</li>`).join('')}</ul><div class="km-pa"><a class="km-b km-b-gold" href="tel:${ESC(m.ph)}">${ESC(d.call)}</a><a class="km-tel" href="tel:${ESC(m.ph)}">${ESC(m.v)}</a></div></article>`; }).join(''));
-    set('kmcats', kos.groups.map(g => `<a href="#km-g-${g.g}">${ESC(P.groups[g.g])}</a>`).join(''));
-    set('km', kos.groups.map(g => `<section class="km-grp" id="km-g-${g.g}"><h4>${ESC(P.groups[g.g])}</h4><ul>${g.items.map(it => `<li><span class="km-nm">${ESC(P.n[it[0]])}</span> <b class="px-p">${price(it)}</b></li>`).join('')}</ul></section>`).join(''));
+    set('kmteam', team.map(m => { const d = m.t[L] || m.t.uz; return `<article class="card doc km-doc"><div class="ph"><img src="${ESC(m.img)}" alt="${ESC(d.name + ', ' + d.role)}" loading="lazy" width="800" height="880"></div><div class="bd"><h3>${ESC(d.name)}</h3><small>${ESC(d.role)}</small><ul class="km-f">${d.f.map(f => `<li>${ESC(f)}</li>`).join('')}</ul><a class="btn btn-g km-call" href="tel:${ESC(m.ph)}">${ESC(m.v)}</a></div></article>`; }).join(''));
+    set('km', kos.groups.map(g => `<div class="px-grp"><h4 class="px-g">${ESC(P.groups[g.g])}</h4>${g.items.map(it => `<a class="px-row" href="#contact"><span class="px-n">${ESC(P.n[it[0]])}</span> <b class="px-p">${price(it)}</b></a>`).join('')}</div>`).join(''));
   }
 
   h = h.replace(/(<span class="v" id="ad">)(<\/span>)/, `$1${ESC(CL.address[L] || CL.address.uz)}$2`);
