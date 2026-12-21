@@ -78,6 +78,14 @@ window.I18N={
   "km_tp": "Qulay vaqtni tanlash va savollar uchun kosmetologga to'g'ridan-to'g'ri qo'ng'iroq qiling.",
   "km_role": "Kosmetolog",
   "km_all": "Barcha narxlar",
+  "km_team_h": "Bizning kosmetologlar",
+  "km_sv_h": "Xizmatlar va narxlar",
+  "km_stats": [["15", "yillik tajriba"], ["11 000+", "mamnun mijoz"], ["17", "xizmat turi"]],
+  "km_b1": "Inyeksion kosmetologiya",
+  "km_b2": "Tibbiy ma'lumotli mutaxassis",
+  "km_yrs": "yil tajriba",
+  "km_cl": "mijoz",
+  "km_call": "Qo'ng'iroq qilish",
   "pr": [
    [
     "LOR shifokori ko'rigi",
@@ -470,6 +478,14 @@ window.I18N={
   "km_tp": "Позвоните косметологу напрямую, чтобы выбрать удобное время и задать вопросы.",
   "km_role": "Косметолог",
   "km_all": "Все цены",
+  "km_team_h": "Наши косметологи",
+  "km_sv_h": "Услуги и цены",
+  "km_stats": [["15", "лет опыта"], ["11 000+", "довольных клиентов"], ["17", "видов услуг"]],
+  "km_b1": "Инъекционная косметология",
+  "km_b2": "Специалист с медицинским образованием",
+  "km_yrs": "лет опыта",
+  "km_cl": "клиентов",
+  "km_call": "Позвонить",
   "pr": [
    [
     "Осмотр ЛОР-врача",
@@ -862,6 +878,14 @@ window.I18N={
   "km_tp": "Call a cosmetologist directly to pick a convenient time or ask any questions.",
   "km_role": "Cosmetologist",
   "km_all": "All prices",
+  "km_team_h": "Our cosmetologists",
+  "km_sv_h": "Services & prices",
+  "km_stats": [["15", "years of experience"], ["11,000+", "happy clients"], ["17", "services"]],
+  "km_b1": "Injectable cosmetology",
+  "km_b2": "Medically trained specialist",
+  "km_yrs": "years of experience",
+  "km_cl": "clients",
+  "km_call": "Call",
   "pr": [
    [
     "ENT doctor consultation",
@@ -1254,6 +1278,14 @@ window.I18N={
   "km_tp": "Ыңғайлы уақытты таңдау және сұрақтар үшін косметологқа тікелей қоңырау шалыңыз.",
   "km_role": "Косметолог",
   "km_all": "Барлық бағалар",
+  "km_team_h": "Біздің косметологтар",
+  "km_sv_h": "Қызметтер мен бағалар",
+  "km_stats": [["15", "жыл тәжірибе"], ["11 000+", "риза клиент"], ["17", "қызмет түрі"]],
+  "km_b1": "Инъекциялық косметология",
+  "km_b2": "Медициналық білімі бар маман",
+  "km_yrs": "жыл тәжірибе",
+  "km_cl": "клиент",
+  "km_call": "Қоңырау шалу",
   "pr": [
    [
     "ЛОР дәрігерінің тексеруі",

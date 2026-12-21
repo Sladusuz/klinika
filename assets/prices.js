@@ -95,8 +95,102 @@ window.PRICE_I18N = {
   }
 };
 
-/* Kosmetologlar (kosmetologiya bo'limidagi qo'ng'iroq tugmalari) */
+/* Kosmetologlar: rasm, telefon va 4 tildagi ma'lumot (kosmetologiya bo'limi) */
 window.COSMO_TEAM = [
-  { n: 'Malika', ph: '+998909840575', v: '+998 90 984 05 75' },
-  { n: 'Durdona', ph: '+998909938383', v: '+998 90 938 38 83' }
+ {
+  "n": "Malika",
+  "ph": "+998909840575",
+  "v": "+998 90 984 05 75",
+  "img": "/assets/img/kos-malika.jpg",
+  "yrs": "15",
+  "cl": "10 000+",
+  "t": {
+   "uz": {
+    "name": "Sharipova Malika Miridoyatovna",
+    "role": "Inyeksion kosmetolog",
+    "f": [
+     "Tibbiy ma'lumotga ega",
+     "Inyeksion kosmetologiya yo'nalishi",
+     "10 000 dan ortiq mamnun mijoz",
+     "Ko'plab shogirdlar tayyorlagan"
+    ]
+   },
+   "ru": {
+    "name": "Шарипова Малика Миридоятовна",
+    "role": "Косметолог-инъекционист",
+    "f": [
+     "Медицинское образование",
+     "Инъекционная косметология",
+     "Более 10 000 довольных клиентов",
+     "Подготовила много учеников"
+    ]
+   },
+   "en": {
+    "name": "Malika Sharipova",
+    "role": "Injectable cosmetologist",
+    "f": [
+     "Medical education",
+     "Injectable cosmetology",
+     "10,000+ happy clients",
+     "Has trained many students"
+    ]
+   },
+   "kk": {
+    "name": "Шарипова Малика Миридоятовна",
+    "role": "Инъекциялық косметолог",
+    "f": [
+     "Медициналық білімі бар",
+     "Инъекциялық косметология",
+     "10 000-нан астам риза клиент",
+     "Көптеген шәкірт дайындаған"
+    ]
+   }
+  }
+ },
+ {
+  "n": "Durdona",
+  "ph": "+998909938383",
+  "v": "+998 90 938 38 83",
+  "img": "/assets/img/kos-durdona.jpg",
+  "yrs": "6",
+  "cl": "1000+",
+  "t": {
+   "uz": {
+    "name": "Xusanova Durdona Ixmatovna",
+    "role": "Kosmetolog",
+    "f": [
+     "Kosmetologiyada 6 yil",
+     "Go'zallik sohasida 9 yildan beri",
+     "1000 dan ortiq mamnun mijoz"
+    ]
+   },
+   "ru": {
+    "name": "Хусанова Дурдона Ихматовна",
+    "role": "Косметолог",
+    "f": [
+     "6 лет в косметологии",
+     "9 лет в бьюти-сфере",
+     "Более 1000 довольных клиентов"
+    ]
+   },
+   "en": {
+    "name": "Durdona Khusanova",
+    "role": "Cosmetologist",
+    "f": [
+     "6 years in cosmetology",
+     "9 years in the beauty industry",
+     "1,000+ happy clients"
+    ]
+   },
+   "kk": {
+    "name": "Хусанова Дурдона Ихматовна",
+    "role": "Косметолог",
+    "f": [
+     "Косметологияда 6 жыл",
+     "Сұлулық саласында 9 жыл",
+     "1000-нан астам риза клиент"
+    ]
+   }
+  }
+ }
 ];
