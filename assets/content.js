@@ -70,7 +70,14 @@ window.I18N={
   ],
   "pr_e": "Narxlar",
   "pr_h": "Aniq va ochiq narxlar",
-  "pr_p": "Barcha xizmatlar narxi — LOR, UZI va muolajalar. Narxlar so'mda ko'rsatilgan.",
+  "pr_p": "Barcha xizmatlar narxi — LOR, UZI, kosmetologiya va muolajalar. Narxlar so'mda ko'rsatilgan.",
+  "km_e": "Kosmetologiya",
+  "km_h": "Go'zallik va parvarish — bizning e'tiborimizda",
+  "km_p": "Yuz parvarishi, plazmolifting, mezoterapiya, kontur plastika va in'eksion muolajalar — tajribali kosmetologlarimiz qabulida. Narxlar ochiq va aniq.",
+  "km_t": "Kosmetologga yoziling",
+  "km_tp": "Qulay vaqtni tanlash va savollar uchun kosmetologga to'g'ridan-to'g'ri qo'ng'iroq qiling.",
+  "km_role": "Kosmetolog",
+  "km_all": "Barcha narxlar",
   "pr": [
    [
     "LOR shifokori ko'rigi",
@@ -455,7 +462,14 @@ window.I18N={
   ],
   "pr_e": "Цены",
   "pr_h": "Понятные и прозрачные цены",
-  "pr_p": "Цены на все услуги — ЛОР, УЗИ и процедуры. Стоимость указана в сумах.",
+  "pr_p": "Цены на все услуги — ЛОР, УЗИ, косметология и процедуры. Стоимость указана в сумах.",
+  "km_e": "Косметология",
+  "km_h": "Красота и уход — в центре нашего внимания",
+  "km_p": "Уход за лицом, плазмолифтинг, мезотерапия, контурная пластика и инъекционные процедуры — на приёме у опытных косметологов. Цены открытые и понятные.",
+  "km_t": "Запишитесь к косметологу",
+  "km_tp": "Позвоните косметологу напрямую, чтобы выбрать удобное время и задать вопросы.",
+  "km_role": "Косметолог",
+  "km_all": "Все цены",
   "pr": [
    [
     "Осмотр ЛОР-врача",
@@ -840,7 +854,14 @@ window.I18N={
   ],
   "pr_e": "Prices",
   "pr_h": "Clear, transparent pricing",
-  "pr_p": "Prices for all services — ENT, ultrasound and procedures. Amounts are in UZS.",
+  "pr_p": "Prices for all services — ENT, ultrasound, cosmetology and procedures. Amounts are in UZS.",
+  "km_e": "Cosmetology",
+  "km_h": "Beauty and care — our focus",
+  "km_p": "Facial care, plasmolifting, mesotherapy, contouring and injectables — with our experienced cosmetologists. Clear, upfront prices.",
+  "km_t": "Book a cosmetologist",
+  "km_tp": "Call a cosmetologist directly to pick a convenient time or ask any questions.",
+  "km_role": "Cosmetologist",
+  "km_all": "All prices",
   "pr": [
    [
     "ENT doctor consultation",
@@ -1225,7 +1246,14 @@ window.I18N={
   ],
   "pr_e": "Бағалар",
   "pr_h": "Айқын әрі ашық бағалар",
-  "pr_p": "Барлық қызметтердің бағасы — ЛОР, УЗИ және емшаралар. Бағалар сұмен көрсетілген.",
+  "pr_p": "Барлық қызметтердің бағасы — ЛОР, УЗИ, косметология және емшаралар. Бағалар сұмен көрсетілген.",
+  "km_e": "Косметология",
+  "km_h": "Сұлулық пен күтім — біздің назарымызда",
+  "km_p": "Бет күтімі, плазмолифтинг, мезотерапия, контурлық пластика және инъекциялық емшаралар — тәжірибелі косметологтарымыздың қабылдауында. Бағалар ашық әрі түсінікті.",
+  "km_t": "Косметологқа жазылыңыз",
+  "km_tp": "Ыңғайлы уақытты таңдау және сұрақтар үшін косметологқа тікелей қоңырау шалыңыз.",
+  "km_role": "Косметолог",
+  "km_all": "Барлық бағалар",
   "pr": [
    [
     "ЛОР дәрігерінің тексеруі",

@@ -38,7 +38,7 @@ function jsonld(L) {
     contactPoint: [{ '@type': 'ContactPoint', telephone: '+998946476479', contactType: 'customer service', availableLanguage: ['uz', 'ru', 'kk', 'en'] }],
     availableService: t.sv.map((x, i) => ({ '@type': i === 5 || i === 6 ? 'MedicalTest' : 'MedicalProcedure', name: x[1], description: x[2] })),
     sameAs: [GM, CL.maps.yandex, 'https://instagram.com/' + CL.instagram, 'https://t.me/' + CL.telegram],
-    hasOfferCatalog: { '@type': 'OfferCatalog', name: t.pr_h, itemListElement: PD.map(tb => ({ '@type': 'OfferCatalog', name: PI[L].tabs[tb.id], itemListElement: tb.groups.flatMap(g => g.items).filter(it => it[1] != null).map(it => ({ '@type': 'Offer', price: String(it[1]), priceCurrency: 'UZS', itemOffered: { '@type': 'MedicalProcedure', name: PI[L].n[it[0]] } })) })) },
+    hasOfferCatalog: { '@type': 'OfferCatalog', name: t.pr_h, itemListElement: PD.map(tb => ({ '@type': 'OfferCatalog', name: PI[L].tabs[tb.id], itemListElement: tb.groups.flatMap(g => g.items).filter(it => it[1] != null).map(it => { const cur = it[3] && it[3].c === 'usd' ? 'USD' : 'UZS', item = { '@type': 'MedicalProcedure', name: PI[L].n[it[0]] }; return Array.isArray(it[1]) ? { '@type': 'AggregateOffer', lowPrice: String(it[1][0]), highPrice: String(it[1][1]), priceCurrency: cur, itemOffered: item } : { '@type': 'Offer', price: String(it[1]), priceCurrency: cur, itemOffered: item }; }) })) },
     employee: t.dr.map(d => ({ '@type': 'Physician', name: d[0], jobTitle: d[1], description: d[2], image: SITE + d[3], worksFor: { '@id': SITE + '/#clinic' } }))
   };
   const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t.fq.map(q => ({ '@type': 'Question', name: q[0], acceptedAnswer: { '@type': 'Answer', text: q[1] } })) };
@@ -68,8 +68,8 @@ function noscript(L) { // JS o'chirilgan qidiruv robotlari va foydalanuvchilar u
   return `<noscript><main style="max-width:760px;margin:0 auto;padding:24px;font-family:sans-serif;color:#fff;background:#050f22"><h1>Orlent Medical — ${esc(t.h1a)} ${esc(t.h1b)}</h1><p>${esc(t.hp)}</p><h2>${esc(t.sv_h)}</h2><ul>${t.sv.map(x => `<li><b>${esc(x[1])}</b> — ${esc(x[2])}</li>`).join('')}</ul><h2>${esc(t.dr_h)}</h2><ul>${t.dr.map(d => `<li><b>${esc(d[0])}</b> — ${esc(d[1])}. ${esc(d[2])}</li>`).join('')}</ul><h2>${esc(t.ct_h)}</h2><p>${esc(t.l_ad)}: Toshkent, Mirzo Ulug'bek, Sayram 43. ${esc(t.l_ph)}: <a href="tel:+998946476479">+998 94 647 64 79</a></p></main></noscript>`;
 }
 
-const V = '20261201a';
-const ctx = { I, PD, PI, CL, PATH, SITE, OGIMG, V, NAV };
+const V = '20261221a';
+const ctx = { I, PD, PI, CL, PATH, SITE, OGIMG, V, NAV, TEAM: globalThis.window.COSMO_TEAM };
 for (const L of Object.keys(PATH)) {
   const h = ssr(tpl, L, ctx).replace('<!--SEO_HEAD-->', head(L)).replace('<html lang="uz">', `<html lang="${L}">`);
   const dir = L === 'uz' ? out : join(out, L); mkdirSync(dir, { recursive: true });

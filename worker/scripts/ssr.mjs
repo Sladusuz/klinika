@@ -50,7 +50,11 @@ export function ssr(html, L, ctx) {
   set('fdh', ESC(t.fd[0][1]));
   set('fnav', t.nav.map((n, i) => `<a href="${ANCH[i]}">${ESC(n)}</a>`).join(''));
   const P = PI[L];
-  set('px', PD.map(tb => `<h3>${ESC(P.tabs[tb.id])}</h3><ul>${tb.groups.flatMap(g => g.items).map(it => `<li>${ESC(P.n[it[0]])} — ${it[1] == null ? ESC(P.ask) : String(it[1]).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ' + ESC(P.cur)}</li>`).join('')}</ul>`).join(''));
+  const num = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  const price = it => { if (it[1] == null) return ESC(P.ask); const o = it[3] || {}, usd = o.c === 'usd'; const v = Array.isArray(it[1]) ? num(it[1][0]) + '–' + num(it[1][1]) : num(it[1]); return ESC((o.from && P.fromPre ? P.fromPre + ' ' : '') + v + ' ' + (usd ? '$' : P.cur) + (o.from && P.fromSuf ? P.fromSuf : '') + (o.u && P.unit ? ' / ' + P.unit[o.u] : '')); };
+  set('px', PD.map(tb => `<h3>${ESC(P.tabs[tb.id])}</h3><ul>${tb.groups.flatMap(g => g.items).map(it => `<li>${ESC(P.n[it[0]])} — ${price(it)}</li>`).join('')}</ul>`).join(''));
+  const kos = PD.find(tb => tb.id === 'kos');
+  if (kos) set('km', kos.groups.map(g => `<article class="card km-c"><h3>${ESC(P.groups[g.g])}</h3><ul class="km-l">${g.items.map(it => `<li><span>${ESC(P.n[it[0]])}</span> <b>${price(it)}</b></li>`).join('')}</ul></article>`).join('') + `<article class="card km-team"><h3>${ESC(t.km_t)}</h3><p>${ESC(t.km_tp)}</p><div class="km-ppl">${(ctx.TEAM || []).map(m => `<a class="km-p" href="tel:${ESC(m.ph)}"><b>${ESC(m.n)}</b> — ${ESC(t.km_role)}, ${ESC(m.v)}</a>`).join('')}</div></article>`);
   h = h.replace(/(<span class="v" id="ad">)(<\/span>)/, `$1${ESC(CL.address[L] || CL.address.uz)}$2`);
 
   // 5) rasmlar uchun alt
